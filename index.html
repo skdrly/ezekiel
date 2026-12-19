@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141516">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ezekiel">
+<title>Ezekiel Saul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1c1e;--pan:#242527;--pan2:#2d2e31;--line:#38393d;--ink:#f3f3f4;--dim:#9c9da3;--acc:#f3e2a4;--sp:#b7a8e8;--hp:#e58080;--ok:#93cf9f;--warn:#f3e2a4;--r:12px;--top:#141516;--field:#1a1b1d}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;background:var(--bg) radial-gradient(circle,#34353a 1px,transparent 1.4px) 0 0/22px 22px;color:var(--ink);font:15.5px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(50px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;margin:0;line-height:1.15;letter-spacing:-.01em}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:700px) and (hover:hover){
+html,body{height:100%;overflow:hidden}
+body{padding:0;display:flex;align-items:center;justify-content:center;background:#121314 radial-gradient(circle,#26272a 1px,transparent 1.4px) 0 0/22px 22px}
+#dev{width:440px;height:min(956px,calc(100vh - 48px));flex:none;position:relative;transform:translateZ(0);border-radius:28px;border:1px solid #303135;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden;background:var(--bg) radial-gradient(circle,#34353a 1px,transparent 1.4px) 0 0/22px 22px}
+#scr{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-bottom:52px;scrollbar-width:none}
+#scr::-webkit-scrollbar{display:none}
+#dev header{padding-top:10px}
+#dev nav.tabs{padding-bottom:4px}
+#dev #toast{bottom:54px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="dev"><div id="scr">
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(20,21,22,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
+.bo,.bc{display:flex;gap:8px;align-items:center}
+header .who{flex:1}
+#name{width:100%;background:none;border:0;font:800 21px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.02em;padding:2px 0;color:var(--ink)}
+#name::placeholder{color:var(--dim)}
+header p{margin:0;color:var(--dim);font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibtn{flex:none;min-width:40px;min-height:40px;border-radius:12px;background:var(--pan2);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;padding:0 10px}
+.ibtn:disabled{opacity:.4}
+.chev svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.chev[aria-expanded=true] svg{transform:rotate(180deg)}
+.chev{background:none!important;border:0!important;min-width:26px!important;padding:0 2px!important;color:var(--dim);opacity:.7}.chev svg{width:16px;height:16px}
+@media (hover:hover){.chev:hover{opacity:1}}
+.rst{flex:none;position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--pan2);color:var(--dim);display:grid;place-items:center;padding:0}
+.rst svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.rst:hover{color:var(--ink)}.cdb[aria-expanded=true]:hover::after{display:none}}
+.cdb.on{background:#3a2628;border-color:#8a4a50;color:#f6d3d3}
+.cdb .cdl{font:800 15px/1 Inter,sans-serif}
+.cdb em{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;border-radius:999px;background:var(--hp);color:#2a1010;font:800 10px/16px Inter,sans-serif;font-style:normal;padding:0 4px;text-align:center}
+.bds{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;background:#3a2628;border:1px solid #523336;border-radius:10px;padding:4px 10px}
+.bds>span{font-size:12px;font-weight:700;color:#f6d3d3}
+.bds .ds{display:flex;gap:4px}
+.bds .ds button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--pan2);font-weight:700;font-size:13px}
+.bds .ds button.s[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#22200f}
+.bds .ds button.f[aria-pressed=true]{background:var(--hp);border-color:var(--hp);color:#22200f}
+#srDlg{width:min(92vw,380px)}
+.srr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.srr>div{flex:1;display:flex;flex-direction:column}.srr b{font-size:14.5px}.srr span{font-size:12.5px;color:var(--dim)}
+.srr .btn{min-height:40px;font-size:14px}
+.srt{cursor:pointer}.srt input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.srl{margin:0 0 6px;font-size:12.5px;color:var(--acc)}
+.bn{flex:1;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp{flex:none;font-size:12px;color:var(--dim);background:none;border:0;border-radius:999px;padding:2px 4px;white-space:nowrap}
+.bp b{color:#c9cacd;font-size:13.5px;font-weight:600}.bp em{color:var(--acc);opacity:.75;font-style:normal;font-weight:600}
+.insp{flex:none;position:relative;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--pan2);display:grid;place-items:center;color:var(--dim);padding:0}
+.insp svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.insp[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#22200f;box-shadow:0 0 0 4px rgba(243,226,164,.18)}
+.insp[aria-pressed=true] svg{fill:currentColor}
+.bc .insp{width:32px;height:32px;border:0;background:none;opacity:.75}
+.bc .insp svg{width:17px;height:17px}
+.bc .insp[aria-pressed=true]{background:none;box-shadow:none;color:var(--acc);opacity:.8}
+@media (hover:hover){.bc .insp:hover{opacity:1}}
+.bc{min-height:32px}
+.bc .chev{min-height:32px!important}
+header:has(.bc){padding-top:calc(5px + env(safe-area-inset-top));padding-bottom:5px}
+#dev header:has(.bc){padding-top:6px}
+@media (hover:hover){.insp:hover::after,.rst:hover::after{content:attr(data-tip);position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:max-content;max-width:220px;background:#0f1011;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:500 12.5px/1.35 Inter,sans-serif;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}}
+.bg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}
+.hpr{position:relative}
+.cdc.hcb{align-self:center;width:28px;height:28px;border-color:var(--line);background:var(--pan2);color:var(--dim);font-size:12px}
+.cdc.hcb[aria-expanded=true]{border-color:#8a8b90;background:var(--pan2);color:var(--ink)}
+.cdc.hcb.on{border-color:var(--hp);background:var(--hp);color:#2a1010}
+.hcl{flex:none;display:flex;gap:4px;align-self:center}
+.hcl .cdc{width:26px;height:26px;font-size:12px}
+.hpr .hpc{min-width:0;overflow:hidden}
+.hpr .pop{left:0;right:0;width:auto;top:calc(100% + 6px)}
+.hcb,.cdb{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hcg{flex:none;align-self:center;display:flex;align-items:center;gap:3px;padding:2px;border-radius:999px;border:1px solid transparent}
+.hcg.on{background:#2c2224;border-color:#523336;padding-right:5px}
+.hcg .hcl{gap:1px}
+.hcg .hcl .cdc{width:20px;height:20px;font-size:10.5px;font-weight:700;background:none;border:0;color:#c99a9d}
+.hcg .hcl .cdc[aria-expanded=true]{background:#4a2e31;color:#f6d3d3}
+.hcg .hcl .cdc em{top:-5px;right:-5px;min-width:13px;height:13px;font-size:8.5px;line-height:13px;padding:0 2px}
+.bt.cdt.on{background:#3a2628;border-color:#8a4a50;color:#f6d3d3}.bt.cdt.on>span{color:#f6d3d3}.bt.cdt[aria-expanded=true]{border-color:#f6d3d3}
+header .cdr{margin:6px 0 0}
+.bg .bt{min-height:46px;padding:5px 2px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.bg .bt>b{font-size:16px}.bg .bt>span{font-size:10.5px}.bg .bt b small{font-size:11px}
+.hpr{display:flex;align-items:stretch;gap:6px;margin-top:6px}
+.hpb{flex:none;width:40px;min-height:34px;padding:2px 0;border-radius:12px;font-weight:800;font-size:20px;line-height:1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hpb small{font-size:10.5px;font-weight:600;margin-top:1px;opacity:.85}
+.hpb.d,.hpb.h{background:var(--pan2);border:1px solid var(--line);color:var(--ink);font-size:20px;border-radius:10px}
+.hpb:active{transform:scale(.96)}
+.hpc{flex:1;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:2px 10px;display:flex;flex-direction:row;align-items:center;gap:10px}
+.hpc .tp{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1}
+.hpc b{font-size:19px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;line-height:1.05}.hpc b small{font-size:14px;color:var(--dim);font-weight:500}
+.hpc em{font-style:normal;color:var(--acc);font-weight:700;font-size:11.5px;margin-top:2px}
+.hpc .mb{flex:1;width:auto;height:6px;margin-top:0}
+.hpc .lb{font-size:11px;color:var(--dim);margin-top:3px}
+.bt{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:52px;line-height:1.15;color:var(--ink)}
+.bt>b{font-size:18px}.bt b small{font-size:12px;color:var(--dim);font-weight:500}.bt b em{font-size:12px;color:var(--acc);font-style:normal}
+.bt>span{font-size:11px;color:var(--dim);margin-top:2px}
+.bt[aria-pressed=true]{background:#3a3626;border-color:var(--acc)}
+.mb{display:block;width:80%;height:4px;border-radius:3px;background:var(--field);margin-top:4px;overflow:hidden}.mb i{display:block;height:100%;background:var(--hp)}
+.spr{display:flex;align-items:center;gap:6px;margin-top:6px;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.inm,.spr{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.inm{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;background:none;border:0;padding:0;min-height:32px;text-align:left;color:inherit}
+.sca .inb{padding:0 5px 0 10px}
+.sca .rsi{width:20px;height:20px;font-size:11px;background:var(--field)}
+.sca>div span{line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sca>div{min-height:40px!important}
+.inm>span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}
+.inm>b{flex:none;min-width:34px;text-align:right;white-space:nowrap}
+.irt{display:flex;align-items:center;gap:6px;margin:0 0 6px;background:#33301f;border:1px solid var(--acc);border-radius:10px;padding:0 10px}
+.irt>span{flex:none;font-size:11px;color:var(--acc);font-weight:700}
+.irt>b{flex:none;font-size:13px;font-weight:700;color:var(--acc)}
+.irt .spx button i{border-color:var(--acc)}
+.irt .spx button.on i{background:var(--acc)}
+.irt .spx{flex:none}
+.irt .spx button{flex:none;width:17px;min-height:26px}
+.irt .spx button i{width:10px;height:10px}
+.irt .imh{flex:1;text-align:right;font-size:11px;font-weight:700;color:var(--acc);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sca{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) auto;gap:6px;margin:0 0 6px}
+.sca>div.rsb{padding:0!important;position:relative}
+.rsm{width:100%;height:100%;min-height:46px;background:none;border:0;border-radius:10px;padding:6px 20px 6px 9px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;text-align:left;color:inherit;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sca .rsm b{font-size:15px;color:var(--ink)}
+.rsb.used .rsm b,.rsm[aria-disabled=true] b{color:var(--dim)}
+.sca>div.rsb.used{background:transparent;border-style:dashed;opacity:.6}
+.rsb.used .rsm b{text-decoration:line-through;font-weight:600}
+.rsb .ai{position:absolute;top:3px;right:1px;margin:0}
+.sca>div{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:32px}
+.sca>div span{font-size:11px;color:var(--dim);font-weight:700}
+.sca>div b{font-size:15px;font-weight:800}
+.sca>div.active{border-color:var(--acc);background:#33301f}
+.sca>div.active b{color:var(--acc)}
+.spr>span{flex:none;font-size:11px;color:var(--dim);font-weight:700}
+.spr>b{flex:none;font-size:13px;font-weight:700}
+.spx{flex:1;display:flex}
+.spx button{flex:1;min-height:28px;background:none;border:0;padding:0;display:grid;place-items:center}
+.spx button i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--sp)}
+.spx button.on i{background:var(--sp)}
+.sca>div{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:6px 10px;min-height:46px!important}
+.sca>div span{-webkit-line-clamp:1;font-size:10.5px;font-weight:600;letter-spacing:.02em}
+.sca>div b{font-size:17px;line-height:1}
+.sca>div b small{font-size:10.5px;font-weight:700;margin-left:4px;color:var(--acc)}
+.sca>div.inb{flex-direction:row;align-items:center;padding:0 6px 0 10px}
+.sca .inm{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:44px}
+.sca .inm>span{flex:none}
+.sca .inm>b{min-width:0;text-align:left}
+.irt{gap:8px;padding:0 10px}
+.sdr{display:flex;align-items:center;gap:6px;width:100%}
+.sdr .shv{font-style:normal;font-size:11px;font-weight:600;color:var(--dim);white-space:nowrap}
+.sdr .rsi{margin-left:auto}
+.sp3{font-weight:700;font-size:15px;white-space:nowrap}.sp3 i{font-style:normal;color:var(--dim);font-weight:400;padding:0 1px}
+</style>
+<header id="ban" aria-label="Character"></header>
+
+<style>
+main{max-width:640px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-left)) 24px}
+section.card{background:var(--pan);border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 6px 18px rgba(0,0,0,.25);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:16.5px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h2 small{font:400 14px Inter,sans-serif;color:var(--dim)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:8px}
+.btn{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--pan2);padding:8px 14px;font-weight:700;font-size:15px}
+.btn.big{flex:1;padding:8px 6px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#22200f}
+.btn:active{transform:scale(.97)}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.38}
+.mute{color:var(--dim);font-size:15px}
+.num{font-variant-numeric:tabular-nums}
+.active{border-color:var(--acc);background:#33301f}
+.ds{display:flex;gap:6px;align-items:center}
+</style>
+<main id="view" aria-live="off"></main>
+</div>
+
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(20,21,22,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;padding:3px max(4px,env(safe-area-inset-left)) calc(3px + env(safe-area-inset-bottom))}
+#pmBtn{display:flex;align-items:center;gap:5px;min-height:34px;margin-left:4px;padding:0 12px;border-radius:9px;border:1px solid var(--acc);background:var(--acc);color:#22200f;font:700 12px Inter,sans-serif}
+#pmBtn svg{width:14px;height:14px;fill:currentColor;stroke:none}
+#pmBtn[aria-pressed=true]{background:none;color:var(--dim);border-color:var(--line)}
+#pmBtn[aria-pressed=true] svg{fill:none;stroke:currentColor;stroke-width:2}
+html.play body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+html.play input,html.play textarea{-webkit-user-select:text;user-select:text}
+html.play [data-a=dfEd],html.play [data-a=mdOpen]{display:none!important}
+html.play #name{pointer-events:none}
+html.play .gsc input{pointer-events:none;border-color:transparent;background:none;color:var(--dim)}
+nav.tabs a{display:flex;flex-direction:row;align-items:center;gap:5px;min-height:34px;justify-content:center;color:var(--dim);text-decoration:none;font-size:12px;font-weight:700;border-radius:9px}
+nav.tabs a svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a[aria-current=page]{color:var(--ink);background:#333437}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(52px + env(safe-area-inset-bottom));z-index:7;background:#2d2e31;border:1px solid var(--line);color:var(--ink);padding:10px 14px;border-radius:14px;font-size:15px;display:none;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 28px);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#toast button{background:none;border:0;color:var(--acc);font-weight:700;min-height:40px;padding:0 6px}
+</style>
+<nav class="tabs" aria-label="Sheet sections">
+  <a href="#skills"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 2v20M3 7l18 10M21 7L3 17"/></svg>Skills</a>
+  <a href="#powers"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>Powers</a>
+  <a href="#gear"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Gear</a>
+  <a href="#lore"><svg viewBox="0 0 24 24"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20a2 2 0 0 0 2-2V6"/><path d="M8 9h6M8 13h6"/></svg>Lore</a>
+  <button id="pmBtn" data-a="playT" aria-pressed="false" aria-label="Play mode: full screen, editing locked"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg><span>Play</span></button>
+</nav>
+<div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button data-a="undo">Undo</button></div>
+</div>
+
+<style>
+dialog{background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:min(92vw,420px)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h3{font-size:20px;margin-bottom:8px}
+dialog .row{margin-top:16px;justify-content:flex-end}
+dialog.sheet{width:min(100%,440px);max-width:440px;max-height:85vh;margin:auto auto 0;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+dialog.sheet h2{position:sticky;top:-16px;background:var(--pan);padding:4px 0 8px;margin:0 0 4px;z-index:2}
+@media (min-width:700px) and (hover:hover){dialog.sheet{margin:auto;border-radius:18px}}
+</style>
+<dialog id="mdDlg" class="card sheet" aria-labelledby="mdH"><div id="mdBody"></div></dialog>
+<dialog id="hpDlg" aria-labelledby="hpDT"><h3 id="hpDT">Take damage</h3><label class="sr" for="hpAmt">Amount</label><input id="hpAmt" type="number" inputmode="numeric" pattern="[0-9]*" min="1" placeholder="Amount" style="width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--field);text-align:center;font-size:24px;font-weight:700;margin-top:6px"><div class="row"><button class="btn" data-a="hpNo">Cancel</button><button class="btn" data-a="hpTmp">Set temp HP</button><button class="btn pri" data-a="hpGo" id="hpGoB">Apply</button></div></dialog>
+<dialog id="srDlg" aria-label="Short rest"><div id="srBody"></div></dialog>
+<dialog id="dlg"><h3 id="dlgT"></h3><p id="dlgB" class="mute"></p><div class="row"><button class="btn" data-a="dlgNo">Cancel</button><button class="btn pri" data-a="dlgYes" id="dlgY">Confirm</button></div></dialog>
+
+<style>
+/* skills */
+.sk{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;background:none;border:0;border-top:1px solid var(--line);padding:6px 2px;text-align:left}
+.sk:first-child{border-top:0}
+.sk .d{width:20px;height:20px;border-radius:50%;border:2px solid var(--dim);flex:none;position:relative}
+.sk .d.p1{background:var(--acc);border-color:var(--acc)}
+.sk .d.p2{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 3px var(--pan),0 0 0 5px var(--acc)}
+.sk .n{flex:1}
+.sk .v{font-weight:700;font-size:16px;min-width:36px;text-align:right;flex:none}
+.grp{padding:12px 14px 6px}
+.grps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.grps .card{margin:0}
+.grps .grp{padding:10px 10px 4px}
+.grps .gh{gap:8px;padding-bottom:8px}
+.grps .gm{width:36px;height:36px;font-size:16px;border-radius:10px}
+.grps .gh h2{font-size:14.5px}
+.grps .gsc{font-size:12px;gap:4px}
+.grps .gh input{width:38px;min-height:24px;font-size:16px}
+.grps .skr{gap:4px}
+.grps .sk{min-height:40px;gap:6px;padding:4px 0;font-size:14px;line-height:1.25}
+.grps .sk .d{width:14px;height:14px}
+.grps .sk .d.p2{box-shadow:0 0 0 2px var(--pan),0 0 0 4px var(--acc)}
+.grps .sk .v{min-width:26px;font-size:15px}
+.grps .mc{font-size:11px;padding:2px 6px;min-height:20px}
+@media (max-width:340px){.grps{grid-template-columns:minmax(0,1fr)}}
+.gh{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.gm{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:var(--pan2);border:1px solid var(--line);font-weight:800;font-size:20px;color:var(--ink);letter-spacing:-.02em}
+.gt{flex:1;display:flex;flex-direction:column;gap:3px}
+.gh h2{font-size:15.5px;margin:0}
+.gsc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim)}
+.gh input{width:44px;min-height:28px;padding:0;text-align:center;border-radius:8px;border:1px solid var(--line);background:var(--field);font-size:16px;font-weight:600;color:var(--dim)}
+.gs{min-height:40px;border-radius:10px;border:1px solid var(--line);background:none;font-size:13.5px;padding:0 8px;white-space:nowrap}
+.svc{padding:8px 10px 10px}
+.svc h2{font-size:13px;color:var(--dim);margin-bottom:6px;padding-left:2px}
+.svs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.sv{display:flex;flex-direction:column;align-items:center;gap:4px}
+.svs .mc{min-height:20px;padding:1px 6px;font-size:11px}
+.sv>span:first-child{width:100%;display:block}
+.svb{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--pan2);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:4px 2px;gap:1px}
+.svb span{font-size:12px;color:var(--dim);font-weight:700;letter-spacing:.02em}
+.svb b{font-size:17px}
+.svb.pf{border-color:#8a8b90;background:#34353a}
+.svb.pf span{color:var(--ink)}
+.svb.modded{border-color:var(--acc)}
+.svs .sv .tip[data-tip]:not([data-tip=""])::after{right:auto;left:50%;transform:translateX(-50%)}
+.svs .sv:nth-child(-n+2) .tip[data-tip]:not([data-tip=""])::after{left:0;transform:none}
+.svs .sv:nth-child(n+5) .tip[data-tip]:not([data-tip=""])::after{left:auto;right:0;transform:none}
+.gs[aria-pressed=true]{border-color:#8a8b90;color:var(--ink);font-weight:700;background:#34353a}
+.grp .skr:first-child .sk{border-top:0}
+.skr{display:flex;align-items:center;gap:8px;position:relative}
+.skr .sk{flex:1}
+.modded{color:var(--acc)!important;text-decoration:underline dotted;text-underline-offset:4px}
+.mc{flex:none;font:700 12px Inter,sans-serif;padding:4px 8px;border-radius:999px;background:var(--acc);color:#22200f;cursor:help;min-height:26px;display:inline-flex;align-items:center}
+.mc.dis{background:var(--hp);color:#2a1010}
+.mc.sit{background:transparent;color:rgba(243,226,164,.75);border:1.5px dotted rgba(243,226,164,.55);font-weight:600}
+.mc.dis.sit{color:rgba(229,128,128,.8);border-color:rgba(229,128,128,.55)}
+.tip{position:relative}
+.tip[data-tip]:not([data-tip=""]):hover::after,.tip[data-tip]:not([data-tip=""]):focus::after,.tip[data-tip]:not([data-tip=""]):focus-within::after{content:attr(data-tip);position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:max-content;max-width:250px;white-space:pre-line;background:#0f1011;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:500 13px/1.4 Inter,sans-serif;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 64px;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.mod:first-of-type{border-top:0}
+.mod select,.mod input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--field);padding:6px 8px;font-size:16px;width:100%}
+.mod input[id^=md-s],.mod input[id^=md-n]{grid-column:1/3}
+.mod button{grid-row:3;grid-column:3;border-radius:10px;border:1px solid var(--line);background:var(--pan2);font-size:20px;min-height:44px}
+.mod input[id^=md-n]{grid-row:3}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:13px;color:var(--dim);font-weight:700}
+.rpb{padding:12px 0;border-top:1px solid var(--line)}
+.rpb:first-child{border-top:0;padding-top:0}
+.rpb:last-child{padding-bottom:0}
+.rpb h3{font-size:13px;color:var(--dim);font-weight:700;margin:0 0 8px}
+.tgs{display:flex;flex-wrap:wrap;gap:6px}
+.tg{padding:5px 11px;border-radius:999px;background:var(--pan2);border:1px solid var(--line);font-size:14px;font-weight:600;line-height:1.3}
+.tg.res{background:#3a2628;border-color:#523336;color:#f6d3d3}
+.lns{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.lns li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4}
+.lns .mc{cursor:default;font-size:11px;min-height:20px;padding:1px 7px;margin-top:0}
+.lns .dt{flex:none;width:6px;height:6px;border-radius:50%;background:var(--dim);margin:8px 4px 0 2px}
+.fld input,.fld textarea,.ta{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--field);padding:10px 12px;font-size:16px}
+textarea{resize:vertical;line-height:1.45}
+</style>
+
+<style>
+/* powers / gear */
+.st{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center;gap:4px;margin:10px 0}
+.st b{display:block;font-size:13px;color:var(--dim)}
+.att{min-width:48px;min-height:48px;border-radius:50%;border:2px solid var(--line);background:var(--pan2);font-weight:700}
+.att[aria-pressed=true]{background:var(--sp);border-color:var(--sp);color:#1d1830}
+.rsi{flex:none;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--pan2);color:var(--dim);font:700 13px/1 Inter,sans-serif;display:grid;place-items:center}
+.rsi[aria-expanded=true]{color:var(--ink);border-color:#8a8b90}
+.rsp{position:absolute;left:0;top:calc(100% + 6px);z-index:30}
+.pop{width:min(300px,100%);background:#0f1011;color:var(--ink);border:1px solid var(--line);border-radius:10px;font:500 13px/1.45 Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);overflow:hidden}
+.poh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 12px 8px;border-bottom:1px solid var(--line)}
+.poh b{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.pop .pof{display:block;text-align:right;font-style:italic;font-size:11.5px;font-weight:500;color:var(--dim);padding:0 12px 9px;margin-top:-6px}
+.poh small{display:block;font-size:11.5px;font-weight:600;color:var(--dim);margin-top:1px}
+.poh span{flex:none;font-size:11.5px;font-weight:600;color:var(--dim);white-space:nowrap}
+.pop p{margin:0;padding:9px 12px 0;color:#d8d9dc}
+.pop p:last-of-type{padding-bottom:10px}
+.pop p+p{padding-top:8px}
+.pop .ac{font-weight:700;font-style:italic;color:var(--ink)}
+.pop .ph{color:var(--dim);font-size:12.5px}
+.fmg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px 12px 2px}
+.fmg button{min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);font:700 13px/1.1 Inter,sans-serif;padding:3px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.fmg small{font-size:10.5px;color:var(--sp);font-weight:600}
+.fmg button:disabled{opacity:.38}
+.fmp .pof{margin-top:4px}
+.mmg{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.mmg>div:not(.pop){display:flex;align-items:center;gap:4px;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding-right:6px}
+.mmb{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:36px;background:none;border:0;padding:0 4px 0 10px;font-size:13px;font-weight:700;text-align:left;user-select:none;-webkit-user-select:none}
+.mmb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmb em{flex:none;font-style:normal;font-size:12px;font-weight:700;color:var(--sp);white-space:nowrap}
+.mmb:disabled{opacity:.4}
+.mmb:active{transform:scale(.97)}
+.mmg .rsi{width:20px;height:20px;font-size:11px;background:var(--field)}
+.ffc{padding:10px 10px 4px}
+.ffc h2{font-size:13px;color:var(--dim);margin:0 0 6px}
+.ffh{display:flex;align-items:center;gap:4px;position:relative}
+.ffh>div{flex:1;line-height:1.25}.ffh>div b{display:block;font-size:14px}.ffh>div span{font-size:11.5px;color:var(--dim)}
+.ffu{flex:none;display:flex;align-items:center;gap:2px;font-size:11.5px;color:var(--dim);font-weight:600}.ffu .ub{margin:0}
+.ffu.used span{text-decoration:line-through}
+.ffs{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}
+.ffs>div{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:4px 8px;display:flex;flex-direction:column;justify-content:center;min-height:42px;line-height:1.15}
+.ffs span{font-size:10.5px;color:var(--dim);font-weight:600}.ffs b{font-size:15px;font-weight:800}.ffs b small{font-size:11px;color:var(--dim);font-weight:500}
+.ffs .ffp{flex-direction:row;align-items:center;justify-content:space-between;gap:4px;padding:0 4px}
+.ffp>div{display:flex;flex-direction:column;align-items:center}
+.ffp button{flex:none;width:28px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--field);font-weight:800;font-size:16px;padding:0;line-height:1}
+.ffx{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:34px;margin-top:6px;background:none;border:0;border-top:1px solid var(--line);padding:4px 2px 0;font-size:12.5px;font-weight:700;color:var(--dim)}
+.ffx svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.ffx[aria-expanded=true] svg{transform:rotate(180deg)}
+.ffb{font-size:13px;line-height:1.4;color:#d8d9dc;padding:10px 2px 8px}
+.ffb p{margin:0 0 6px}.ffb strong{color:var(--ink)}
+.ffb .st{margin:4px 0 8px;font-size:13px}.ffb .st b{font-size:10.5px}
+.acg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.acg .card{margin:0;padding:10px 10px 8px;display:flex;flex-direction:column}
+.acg .card>ul{flex:1;align-content:space-between}
+.acg h2{font-size:13px;color:var(--dim);margin:0 0 6px}
+.acg ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.acg li{font-size:13px;line-height:1.3}
+.acg li b{display:block;font-weight:700}
+.acg li span{color:var(--dim);font-size:11.5px}
+.acg li.ul{display:flex;align-items:center;gap:4px}
+.acg li.ul>div,.acg li.ul>.fmb{flex:1}
+.fmb{display:block;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;border-radius:6px}
+.fmb b{text-decoration:underline dotted var(--dim);text-underline-offset:3px}
+.fmb[aria-expanded=true] b{color:var(--sp)}
+.acg li.ul.used b{color:var(--dim);text-decoration:line-through}
+.acg li{position:relative}
+.ai{flex:none;width:22px;height:22px;margin:-4px -2px -4px 0;padding:0;border:0;background:none;color:var(--dim);opacity:.5;font:italic 600 11px/1 Inter,sans-serif;display:grid;place-items:center}
+.ai[aria-expanded=true]{opacity:1;color:var(--ink)}
+@media (hover:hover){.ai:hover{opacity:.9}}
+.acg .acp{width:220px;max-width:calc(100vw - 48px)}
+.ub{flex:none;width:28px;height:28px;margin:-4px 8px -4px 0;padding:0;border:0;background:none;display:grid;place-items:center}
+.ub i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--sp)}
+.ub[aria-pressed=true] i{background:var(--sp)}
+@media (max-width:340px){.acg{grid-template-columns:minmax(0,1fr)}}
+.mil{padding:10px 12px 4px}
+.mil h2{font-size:13px;color:var(--dim);margin:0 0 4px}
+.mi{position:relative;display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.mi:first-of-type{border-top:0}
+.mi>div:first-child{flex:1;line-height:1.25}.mi>div:first-child b{display:block;font-size:14.5px}.mi>div:first-child span{font-size:11.5px;color:var(--dim)}
+.mi .att{min-width:30px;min-height:30px;width:30px;height:30px;border-width:1.5px;font-size:11.5px;padding:0;flex:none}
+.mi .na{flex:none;width:30px}
+.mi .pop{width:min(330px,100%)}
+.mct{flex-basis:100%;margin:2px 0}
+.mcr{display:flex;align-items:center;gap:6px;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:0 10px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mcr .ml{flex:none;font-size:11px;color:var(--dim);font-weight:700}
+.mcr>b{flex:none;font-size:13px;font-weight:700}
+.mcr .spx button{min-height:28px}
+.mcr .spx button i{width:11px;height:11px;border-color:var(--acc)}
+.mcr .spx button.on i{background:var(--acc)}
+.mqs{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px}
+.mqs button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--pan2);font-size:13.5px;font-weight:700;padding:0 14px;display:inline-flex;gap:5px;align-items:center}
+.mqs button em{font-style:normal;color:var(--acc);font-weight:700}
+.mqs button:disabled{opacity:.4}
+.mqs:empty{display:none}
+.mtk{display:grid;gap:4px;margin:0 0 14px}
+.mtk .card{margin:0;padding:6px 10px 7px}
+.mth{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px;min-height:26px}
+.pop .pty{display:block;padding:8px 12px 0;margin:0;font-size:11.5px;line-height:1.35;font-style:italic;color:var(--dim)}
+.pop .pty+p{padding-top:6px}
+.pop .pwp{display:flex;justify-content:space-between;gap:8px;padding:6px 12px 0;font-size:12px;color:var(--dim)}
+.pop .pfl{font-style:italic;color:var(--dim);font-size:12.5px}
+.pop .pch{margin-top:8px;padding:8px 12px 10px;border-top:1px solid var(--line);font-size:11.5px;white-space:normal}
+.pop .pch b{color:var(--acc);font-size:12.5px}
+.pop .pch+.pof{margin-top:-4px}
+.mth .pop{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(340px,calc(100vw - 40px));white-space:normal;text-align:left}
+.mth .pop span{margin-left:0}
+.mtk .mct{margin:0}
+.mtk .mcr{min-height:30px}
+.mtk .mcr .spx button{min-height:26px}
+.mtk .mqs{margin-top:4px}
+.mtk .mst{min-height:28px;max-width:50%}
+.mth .mtt{flex:1;display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.mth .mtt b{font-size:13.5px;font-weight:700}
+.mth .mtc{flex:none;font-size:13px;font-weight:700;color:var(--dim)}
+.mbd{display:flex;gap:6px;align-items:stretch}
+.mbd .mcr{flex:1}
+.mbd .mqb{flex:none;max-width:58%}
+.mab{display:grid;gap:5px;margin-top:5px}
+.mab.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mqb{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--pan2);padding:4px 10px;text-align:left}
+.mqb>span{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.mqb b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mqb em{flex:none;font-style:normal;color:var(--acc);font-weight:700;font-size:13px}
+.mqb:disabled{opacity:.4}
+.mqb:active{transform:scale(.97)}
+.mrs{flex:none;width:24px;height:24px;margin:-4px 0;padding:0;border:0;background:none;color:var(--dim);opacity:.6;display:grid;place-items:center}
+.mrs svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.mrs:hover{opacity:1;color:var(--ink)}}
+.mst{margin-left:auto;max-width:62%;min-height:32px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);font-size:12.5px;font-weight:700;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mst[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}
+.cdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px 12px 2px}
+.cdg button{min-height:36px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);font:600 12.5px Inter,sans-serif;padding:0 4px}
+.cdg button[aria-pressed=true]{background:#3a2628;border-color:#8a4a50;color:#f6d3d3}
+.exr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 2px;font-size:13px}
+.exr>div{display:flex;align-items:center;gap:8px}
+.exr button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);font-weight:800;font-size:16px;padding:0}
+.exr button:disabled{opacity:.4}
+.cdc{position:relative;flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #8a4a50;background:#3a2628;color:#f6d3d3;font:800 13px/1 Inter,sans-serif;padding:0;display:grid;place-items:center}
+.cdc[aria-expanded=true]{border-color:#f6d3d3;background:#4a2e31}
+.cdc em{position:absolute;top:-4px;right:-4px;min-width:15px;height:15px;border-radius:999px;background:var(--hp);color:#2a1010;font:800 9.5px/15px Inter,sans-serif;font-style:normal;padding:0 3px}
+.cdx{flex:none;min-height:28px;border-radius:8px;border:1px solid var(--line);background:var(--pan2);font:700 12px Inter,sans-serif;padding:0 9px;color:var(--ink)}
+.msi{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--field);padding:8px 10px;font-size:16px;margin:0 0 6px}
+</style>
+
+<script>
+{
+const AB=[['str','Strength','STR'],['dex','Dexterity','DEX'],['con','Constitution','CON'],['int','Intelligence','INT'],['wis','Wisdom','WIS'],['cha','Charisma','CHA']];
+const SK=[['athletics','Athletics','str'],['acrobatics','Acrobatics','dex'],['sleight','Sleight of Hand','dex'],['stealth','Stealth','dex'],['arcana','Arcana','int'],['history','History','int'],['investigation','Investigation','int'],['nature','Nature','int'],['religion','Religion','int'],['animal','Animal Handling','wis'],['insight','Insight','wis'],['medicine','Medicine','wis'],['perception','Perception','wis'],['survival','Survival','wis'],['deception','Deception','cha'],['intimidation','Intimidation','cha'],['performance','Performance','cha'],['persuasion','Persuasion','cha']];
+const MM=[['Quickened',2,'Action spell becomes a Bonus Action. Not if you already cast a level 1+ spell this turn, and you can’t cast another level 1+ spell this turn after.'],['Heightened',2,'One target of a spell that forces a save has Disadvantage on saves against it.'],['Subtle',1,'Cast without Verbal, Somatic or Material components (except consumed or costed ones).'],['Twinned',1,'Raise the effective level of a spell (like Charm Person) by 1 to target one more creature.']];
+const SLOT=[[1,2,2],[2,3,3],[3,5,5],[4,6,7],[5,7,9]];
+const DEF={v:1,name:'Ezekiel Saul',level:9,prof:4,ab:{str:10,dex:14,con:17,int:15,wis:10,cha:22},saveP:{con:1,cha:1},sk:{arcana:1,history:1,deception:1,intimidation:1,persuasion:1},hpMax:56,hp:56,temp:0,ac:17,init:2,spd:30,climb:15,swim:15,insp:0,ds:{s:0,f:0},spMax:11,sp:11,innateMax:2,innate:2,innateOn:0,innRd:0,hd:9,uses:{ff:1,blur:1,blink:1,fade:1,fam:1,rest:1},fam:5,ui:{ban:1,spd:0},
+items:[{n:'Scarab of Protection',a:1},{n:'Staff of Defence',a:1},{n:'',a:0},{n:'',a:0},{n:'',a:0},{n:'',a:0},{n:'',a:0},{n:'',a:0}],
+ch:{stfdef:6,scarab:12,fate:6,storing:0,hidden:3,puzzler:3},
+mi:[{k:'stfdef',a:1},{k:'scarab',a:1},{k:'fate',a:0},{k:'storing',a:0},{k:'hidden',a:0},{k:'puzzler',a:0},{k:'quill',a:0}],
+attacks:[{n:'Mind Sliver',hit:'DC 18 INT',dmg:'2d6 psychic'}],
+mods:[{t:'save:all',k:'adv',v:0,src:'Scarab of Protection',note:'against spells'},{t:'save:all',k:'adv',v:0,src:'Psychic Defenses',note:'to avoid or end Charmed or Frightened'}],
+arms:'Simple Weapons',langs:'Common, Elvish, Quory, Draconic, Abyssal',res:'Psychic damage',defs:'+1 AC (Scarab)\n+1 AC (Staff of Defence)\nAC 13 + DEX (Mage Armor)',adv:'Advantage on saves to end or resist Charmed or Frightened.\nAdvantage on saves against spells (Scarab).',inv:'',notes:'',storTxt:'',cond:{},exh:0};
+const COND={Blinded:'You can’t see. Attacks against you have Advantage; your attacks have Disadvantage.',Charmed:'You can’t attack the charmer, and it has Advantage on social checks with you.',Deafened:'You can’t hear.',Frightened:'Disadvantage on checks and attacks while the source is in sight. You can’t move closer to it.',Grappled:'Speed 0. Disadvantage on attacks against anyone but the grappler.',Incapacitated:'No actions, Bonus Actions or Reactions. Concentration breaks. You can’t speak.',Invisible:'Your attacks have Advantage; attacks against you have Disadvantage if they can’t see you.',Paralyzed:'Incapacitated, speed 0. Auto-fail STR and DEX saves. Attacks against you have Advantage; hits within 5 ft are crits.',Petrified:'Turned to stone and Incapacitated. Resistance to all damage. Auto-fail STR and DEX saves.',Poisoned:'Disadvantage on attack rolls and ability checks.',Prone:'Disadvantage on your attacks. Melee within 5 ft has Advantage on you, ranged has Disadvantage. Stand up with half your speed.',Restrained:'Speed 0. Disadvantage on your attacks and DEX saves. Attacks against you have Advantage.',Stunned:'Incapacitated. Auto-fail STR and DEX saves. Attacks against you have Advantage.',Unconscious:'Incapacitated and Prone; you drop what you hold. Auto-fail STR and DEX saves. Attacks against you have Advantage; hits within 5 ft are crits.'};
+const CDN=()=>Object.keys(s.cond||{}).filter(k=>s.cond[k]&&COND[k]).length+((s.exh||0)>0?1:0);
+
+const KEY='sorcSheet.v1';
+let cdInfo='',cdOpen=false,stEdit=false,srLog=[],srRest=true,ffOpen=false,acInfo='',fmOpen=false,s,hist=[],tab='powers',dfEdit=false,pBan=1,rsInfo=false,innInfo=false,tkInfo=false,mmInfo=-1;
+const $=i=>document.getElementById(i);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LN=k=>String(s[k]||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const CM=k=>String(s[k]||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
+const mod=k=>Math.floor((s.ab[k]-10)/2);
+const f=n=>(n<0?'−':'+')+Math.abs(n);
+const dc=()=>8+mod('cha')+s.prof;
+const spDC=()=>dc()+(s.innateOn?1:0);
+const MT=t=>(s.mods||[]).filter(m=>m.t===t||(t.startsWith('save:')&&m.t==='save:all')||(t.startsWith('skill:')&&m.t==='skill:all'));
+const SIT=m=>!!String(m.note||'').trim();
+const MB=t=>MT(t).filter(m=>m.k==='bonus'&&!SIT(m)).reduce((a,m)=>a+(+m.v||0),0);
+const skv=([k,,a])=>mod(a)+s.prof*(s.sk[k]||0)+MB('skill:'+k);
+const sv=k=>mod(k)+(s.saveP[k]?s.prof:0)+MB('save:'+k);
+const TIP=t=>MT(t).map(m=>(SIT(m)?'Situational: ':'Always: ')+(m.k==='bonus'?f(+m.v||0)+' from ':m.k==='adv'?'Advantage from ':'Disadvantage from ')+(m.src||'unnamed')+(m.note?', '+m.note:'')).join('\n');
+const chip=(t,lbl)=>{const ms=MT(t);if(!ms.length)return '';const a=ms.some(m=>m.k==='adv'),d=ms.some(m=>m.k==='dis');const sb=ms.filter(m=>m.k==='bonus').reduce((x,m)=>x+(+m.v||0),0);const L=a&&d?'Adv/Dis':a?'Adv':d?'Dis':f(sb);const sit=ms.every(SIT);return `<span class="mc tip ${d&&!a?'dis':''} ${sit?'sit':''}" tabindex="0" role="note" aria-label="${esc(lbl+': '+TIP(t).replace(/\n/g,'. '))}" data-tip="${esc(TIP(t))}">${L}</span>`};
+
+function merge(d,o){if(!o||typeof o!=='object'||Array.isArray(d))return o??d;const r={...d};for(const k in o)r[k]=(k in d&&d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))?merge(d[k],o[k]):o[k];return r}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function snap(){hist.push(JSON.stringify(s));if(hist.length>40)hist.shift()}
+function toast(m,undo=true){$('tmsg').textContent=m;const t=$('toast');t.style.display='flex';t.querySelector('button').style.display=undo?'':'none';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)}
+function act(fn,msg){snap();fn();save();render();if(msg)toast(msg)}
+
+/* ---------- views ---------- */
+const V={};
+V.skills=()=>`
+<section class="card svc" aria-labelledby="svH">
+  <h2 id="svH">Saving throws</h2>
+  <div class="svs">${AB.map(([k,n,sh])=>{const mb=MB('save:'+k);return `<div class="sv"><span class="${mb?'tip':''}" data-tip="${esc(mb?TIP('save:'+k):'')}"><div class="svb ${mb?'modded':''} ${s.saveP[k]?'pf':''}" role="group" ${mb?'tabindex="0"':''} aria-label="${n} save ${f(sv(k))}${s.saveP[k]?', proficient':''}"><span>${sh}</span><b class="num">${f(sv(k))}</b></div></span>${chip('save:'+k,n+' save')}</div>`}).join('')}</div>
+</section>
+<div class="grps">${['dex','int','wis','cha','str','con'].map(id=>AB.find(a=>a[0]===id)).map(([k,n,sh])=>{const sks=SK.filter(x=>x[2]===k);return `<section class="card grp" aria-labelledby="g-${k}">
+  <div class="gh"><span class="gm num" aria-label="modifier ${f(mod(k))}">${f(mod(k))}</span>
+  <div class="gt"><h2 id="g-${k}">${n}</h2><div class="gsc"><label for="ab-${k}"><span class="sr">${n} </span>Score</label><input id="ab-${k}" data-f="ab.${k}" type="number" inputmode="numeric" value="${s.ab[k]}"></div></div>
+  </div>
+  ${sks.length?`<div>${sks.map(x=>{const p=s.sk[x[0]]||0;const mb=MB('skill:'+x[0]);return `<div class="skr ${mb?'tip':''}" data-tip="${esc(mb?TIP('skill:'+x[0]):'')}"><button class="sk" data-a="sk" data-k="${x[0]}" aria-label="${x[1]} ${f(skv(x))}, ${['not proficient','proficient','expertise'][p]}"><i class="d ${p?'p'+p:''}"></i><span class="v num ${mb?'modded':''}">${f(skv(x))}</span><span class="n">${x[1]}</span></button>${chip('skill:'+x[0],x[1])}</div>`}).join('')}</div>`:'<p class="mute" style="margin:6px 0 8px">No skills</p>'}
+</section>`}).join('')}
+</div>
+<p class="mute" style="margin:0 0 14px;text-align:center">Passive Perception ${10+skv(SK[12])}, Passive Insight ${10+skv(SK[10])}</p>
+
+${SKR()}`;
+const MODS=()=>`
+  <h2 id="mdH">Bonuses &amp; advantages <button class="gs" style="min-height:36px" data-a="mdClose">Done</button></h2>
+  <p class="mute" style="margin:0 0 4px;font-size:14px">From items, feats and features.</p>
+  ${s.mods.map((m,i)=>`<div class="mod">
+    <select id="md-t-${i}" data-f="mods.${i}.t" aria-label="Applies to">${[['save:all','All saves'],...AB.map(a=>['save:'+a[0],a[2]+' save']),['skill:all','All skills'],...SK.map(x=>['skill:'+x[0],x[1]])].map(([v,l])=>`<option value="${v}" ${m.t===v?'selected':''}>${l}</option>`).join('')}</select>
+    <select id="md-k-${i}" data-f="mods.${i}.k" aria-label="Kind">${[['bonus','Bonus'],['adv','Advantage'],['dis','Disadvantage']].map(([v,l])=>`<option value="${v}" ${m.k===v?'selected':''}>${l}</option>`).join('')}</select>
+    ${m.k==='bonus'?`<input id="md-v-${i}" data-f="mods.${i}.v" type="number" inputmode="numeric" value="${+m.v||0}" aria-label="Bonus amount">`:'<span></span>'}
+    <input id="md-s-${i}" data-f="mods.${i}.src" value="${esc(m.src)}" placeholder="Source, e.g. Cloak of Protection" aria-label="Source">
+    <input id="md-n-${i}" data-f="mods.${i}.note" value="${esc(m.note)}" placeholder="When, e.g. against spells (empty = always)" aria-label="Condition">
+    <button data-a="mdDel" data-v="${i}" aria-label="Remove ${esc(m.src)||'modifier'}">×</button></div>`).join('')}
+  <button class="btn" style="width:100%;margin-top:6px" data-a="mdAdd">Add bonus or advantage</button>`;
+const SKR=()=>`
+<section class="card" aria-labelledby="dfH">
+  <h2 id="dfH">Defenses, bonuses &amp; advantages <span class="row" style="gap:6px;flex-wrap:nowrap"><button class="gs" style="min-height:32px" data-a="mdOpen" aria-label="Edit bonuses and advantages">Bonuses</button><button class="gs" style="min-height:32px" data-a="dfEd" aria-pressed="${dfEdit}">${dfEdit?'Done':'Edit'}</button></span></h2>
+  ${dfEdit?`<div class="grid" style="gap:12px">${[['langs','Languages'],['res','Resistances'],['adv','Advantages'],['defs','Defenses'],['arms','Arms &amp; tools']].map(([k,l])=>`<div class="fld"><label for="t-${k}">${l}</label><textarea id="t-${k}" data-f="${k}" rows="${Math.max(2,String(s[k]).split('\n').length)}">${esc(s[k])}</textarea></div>`).join('')}</div><p class="mute" style="margin:8px 0 0;font-size:13px">Separate languages, resistances and tools with commas; put each advantage or defense on its own line.</p>`:`<div>${[['langs','Languages','c',''],['res','Resistances','c','res'],['adv','Advantages','l','adv'],['defs','Defenses','l',''],['arms','Arms &amp; tools','c','']].map(([k,l,t,v])=>{const it=t==='c'?CM(k):LN(k);return `<div class="rpb"><h3>${l}</h3>${!it.length?'<span class="mute" style="font-size:14px">None yet</span>':t==='c'?`<div class="tgs">${it.map(x=>`<span class="tg ${v}">${esc(x)}</span>`).join('')}</div>`:`<ul class="lns">${it.map(x=>`<li>${v==='adv'?'<span class="mc">Adv</span>':'<span class="dt" aria-hidden="true"></span>'}<span>${esc(x)}</span></li>`).join('')}</ul>`}</div>`}).join('')}</div>`}
+</section>
+<p class="mute" style="margin:4px 2px 8px;font-size:14px">Tap a skill: none, proficient, expertise. Highlighted saves are proficient. Yellow numbers include an item or feature bonus. Solid tags always apply, dotted tags only in some situations; hover or tap a tag to see why. Edit them with the Bonuses button under Defenses, bonuses &amp; advantages.</p>`;
+
+const FMP=()=>`<div class="rsp pop fmp" style="left:auto;right:0;width:min(300px,calc(100vw - 40px))" role="group" aria-label="Font of Magic"><div class="poh"><b>Font of Magic</b><span class="num">${s.sp}/${s.spMax} SP</span></div><p><b class="ac">Bonus Action:</b> turn SP into a slot. Created slots vanish on a long rest.</p><div class="fmg">${SLOT.map(([l,c,min])=>`<button data-a="mk" data-l="${l}" data-v="${c}" ${s.sp<c||s.level<min?'disabled':''} aria-label="Make a level ${l} slot for ${c} SP">L${l}<small>−${c} SP</small></button>`).join('')}</div><p><b class="ac">No action:</b> burn a slot for SP equal to its level.</p><div class="fmg">${[1,2,3,4,5].map(l=>`<button data-a="burn" data-v="${l}" ${s.sp>=s.spMax?'disabled':''} aria-label="Burn a level ${l} slot for ${l} SP">L${l}<small>+${l} SP</small></button>`).join('')}</div><small class="pof">Sorcerer level 2</small></div>`;
+const ADX=()=>({
+psi:'Cast any level 1+ Psionic spell by spending sorcery points equal to its level instead of a slot. Cast this way it needs no Verbal or Somatic components, and no Material ones unless consumed or costed.',
+mh:'You know Mage Hand and can cast it without Verbal or Somatic components. The hand can be invisible, and its range and reach grow by 30 ft (60 ft total).',
+fade:'Fade into the Ethereal Plane for 1 minute. Nothing on the Material Plane can affect you, and you can’t affect it. You see in shades of grey and reappear in the nearest free space when it ends. Once per long rest.',
+blur:'Cast Blur on yourself once per day without a slot, using Intelligence. For up to 5 minutes your body blurs, and attackers have Disadvantage against you.',
+blink:'Cast Blink once per day without a slot, using Intelligence. For 1 minute, roll a d20 at the end of each of your turns: on 11 or higher you vanish to the Ethereal Plane until the start of your next turn.',
+inn:`For 1 minute your Sorcerer spell save DC rises by 1 (now ${dc()+1}) and you have Advantage on Sorcerer spell attacks. ${s.innateMax} uses per long rest; with none left, Sorcery Incarnate activates it for 2 SP and lets you use two Metamagic options per spell.`,
+shv:`One creature you can see within 30 ft makes a Strength save (DC ${dc()}) or is pushed or pulled 5 ft.`,
+tel:`Link minds with a creature you can see within 30 ft. You can speak telepathically while within ${Math.max(1,mod('cha'))} miles, for ${s.level} minutes. You each need a language the other knows.`,
+fom:'Turn sorcery points into one spell slot of level 5 or lower. Created slots vanish on a long rest. Burning a slot for points needs no action.',
+efa:'End Fade Away early and reappear in the nearest unoccupied space to where you vanished.',
+ff:'As a Reaction when you fall, cast Feather Fall on yourself once per day without a slot, using Intelligence. For 1 minute you fall only 60 ft per round and take no falling damage when you land.'});
+V.powers=()=>`
+<div style="position:relative"><div class="sca" role="group" aria-label="Spellcasting, Charisma"><div class="${s.innateOn?'active':''}"><span>Spell attack</span><b class="num">${f(mod('cha')+s.prof)}${s.innateOn?'<small>adv</small>':''}</b></div><div class="${s.innateOn?'active':''}"><span>Save DC</span><div class="sdr"><b class="num">${spDC()}</b><em class="shv num">Shove ${dc()}</em><button class="rsi" data-a="tkInfo" aria-expanded="${tkInfo}" aria-label="What Telekinetic Shove does">i</button></div></div><div class="inb ${s.innateOn?'active':''}"><button class="inm" data-a="innT" data-hold="innReset" aria-pressed="${!!s.innateOn}" aria-label="Rage: ${s.innateOn?'active, tap to end':s.innate>0?s.innate+' of '+s.innateMax+' uses left, tap to activate':'no uses left, tap to activate for 2 sorcery points'}"><span>Rage</span><b class="num">${s.innateOn?'On':s.innate>0?s.innate+'/'+s.innateMax:'2 SP'}</b></button><button class="rsi" data-a="innInfo" aria-expanded="${innInfo}" aria-label="What Innate Sorcery does">i</button></div><div class="rsb ${s.uses.rest?'':'used'}"><button class="rsm" data-a="restore" data-hold="restReset" title="Sorcerous Restoration: after a short rest, regain up to ${Math.floor(s.level/2)} SP. Once per long rest. Hold to reset." aria-label="Sorcerous Restoration: ${s.uses.rest?'regain up to '+Math.floor(s.level/2)+' SP':'used'}. Hold to reset." ${!s.uses.rest||s.sp>=s.spMax?'aria-disabled="true"':''}><span>Restore</span><b class="num">${s.uses.rest?'+'+Math.floor(s.level/2):'Used'}</b></button><button class="ai" data-a="rsInfo" aria-expanded="${rsInfo}" aria-label="What Restoration does">i</button></div></div>${s.innateOn?`<div class="irt" role="group" aria-label="Innate Sorcery rounds"><div class="spx">${Array.from({length:10},(_,i)=>`<button class="${i<s.innRd?'on':''}" data-a="innRd" data-v="${i+1}" aria-label="Round ${i+1}${i===9?', ends Innate Sorcery':''}"><i></i></button>`).join('')}</div><b class="num">${s.innRd}/10</b><span class="imh" title="While active, you can use two Metamagic options on each spell.">2× Metamagic / spell</span></div>`:''}${innInfo?`<div class="rsp pop" style="left:auto;right:0" role="note"><div class="poh"><b>Innate Sorcery</b><span>${s.innateMax} / long rest</span></div><p><b class="ac">Bonus Action:</b> for 1 minute (10 rounds), your Sorcerer spell save DC rises by 1 and you have Advantage on Sorcerer spell attacks.</p><p>While it’s active you can use two Metamagic options on each spell. With no uses left, Sorcery Incarnate activates it for 2 SP.</p><p class="ph">Tap the box to start or end it, hold it to reset your uses, and tap rounds to track the minute.</p><small class="pof">Sorcerer level 1</small></div>`:''}${tkInfo?`<div class="rsp pop" role="note"><div class="poh"><b>Telekinetic</b><span>Feat</span></div><p><b class="ac">Bonus Action:</b> one creature you can see within 30 ft makes a Strength save (DC ${dc()}) or is moved 5 ft toward or away from you.</p><p><b class="ac">Minor Telekinesis:</b> you know Mage Hand and can cast it without Verbal or Somatic components. The hand can be invisible, and its range and reach grow by 30 ft (60 ft total).</p><p class="ph">Shove isn’t a Sorcerer spell, so Rage doesn’t raise its DC.</p><small class="pof">Feat, level 4</small></div>`:''}${rsInfo?`<div class="rsp pop" style="left:auto;right:0" role="note"><div class="poh"><b>Sorcerous Restoration</b><span>1 / long rest</span></div><p>After a short rest, tap to regain up to ${Math.floor(s.level/2)} spent sorcery points.</p><p class="ph">Hold the button to reset it by hand.</p><small class="pof">Sorcerer level 5</small></div>`:''}</div>
+<div class="spr" style="margin:0 0 6px" data-hold="spFull" role="group" aria-label="Sorcery points ${s.sp} of ${s.spMax}"><span>SP</span><div class="spx">${Array.from({length:s.spMax},(_,i)=>i<s.sp?`<button class="on" data-a="sp" data-v="-1" aria-label="Spend 1 sorcery point"><i></i></button>`:`<button data-a="spTo" data-v="${i+1}" aria-label="Regain sorcery points up to ${i+1}"><i></i></button>`).join('')}</div><b class="num">${s.sp}/${s.spMax}</b></div>
+
+<div class="mmg" role="group" aria-label="Metamagic">${MM.map(([n,c],i)=>`<div><button class="mmb" data-a="mm" data-n="${n}" data-v="${c}" ${s.sp<c?'disabled':''} aria-label="${n}: spend ${c} sorcery points"><span>${n}</span><em class="num">${c} SP</em></button><button class="rsi" data-a="mmInfo" data-v="${i}" aria-expanded="${mmInfo===i}" aria-label="What ${n} does">i</button></div>`).join('')}${mmInfo>=0?`<div class="rsp pop" ${mmInfo%2?'style="left:auto;right:0"':''} role="note"><div class="poh"><b>${MM[mmInfo][0]}</b><span>${MM[mmInfo][1]} SP</span></div><p>${MM[mmInfo][2].replace('Bonus Action','<b class="ac">Bonus Action</b>')}</p><small class="pof">Metamagic</small></div>`:''}</div>
+<div class="acg">${[['paH','Actions',[['psi','Psionic spell','Pay SP = level, no components','','Psionic Sorcery','Psionic Sorcerer subclass, level 6'],['mh','Mage Hand','Invisible, 60 ft, no V/S','','Telekinetic','Feat, level 4 (Minor Telekinesis)'],['fade','Fade Away','Ethereal 1 min, 1/day','fade','Fade Away','Disembodied lineage'],['blur','Blur','Self, 5 min, 1/day','blur','Planar Outcast','Disembodied lineage'],['blink','Blink','Self, 1 min, 1/day','blink','Planar Outcast','Disembodied lineage'],['ff','Feather Fall','Reaction when falling, 1/day','ff','Planar Outcast','Disembodied lineage']]],['pbH','Bonus actions',[['tel','Telepathic Speech',`30 ft link, ${s.level} min`,'','Telepathic Speech','Psionic Sorcerer subclass, level 3'],['shv','Telekinetic Shove',`30 ft, 5 ft push, DC ${dc()} STR`,'','Telekinetic','Feat, level 4 (Telekinetic Shove)'],['fom','Font of Magic','Tap: make or burn a slot','','Font of Magic','Sorcerer level 2'],['efa','End Fade Away','Return early','','Fade Away','Disembodied lineage'],['inn','Innate Sorcery','Or Incarnate for 2 SP','','Innate Sorcery','Sorcerer level 1. Sorcery Incarnate: Sorcerer level 7']]]].map(([id,h,L],ci)=>`<section class="card" aria-labelledby="${id}"><h2 id="${id}">${h}</h2><ul>${L.map(([k,n,d,u,src,sub])=>`<li class="ul ${u&&!s.uses[u]?'used':''}">${k==='fom'?`<button class="fmb" data-a="fm" aria-expanded="${fmOpen}" aria-label="Font of Magic: make or burn a spell slot"><b>${n}</b><span>${d}</span></button>`:`<div><b>${n}</b><span>${d}</span></div>`}${u?`<button class="ub" data-a="use" data-k="${u}" aria-pressed="${!s.uses[u]}" aria-label="${n}: ${s.uses[u]?'ready, tap to mark used':'used, tap to restore'}"><i></i></button>`:''}<button class="ai" data-a="aci" data-k="${k}" aria-expanded="${acInfo===k}" aria-label="Where ${n} comes from">i</button>${acInfo===k?`<div class="rsp pop acp" ${ci?'style="left:auto;right:0"':''} role="note"><div class="poh"><b>${n}</b><span>${k==='ff'?'Reaction':ci?'Bonus Action':'Action'}</span></div><p>${ADX()[k]}</p><small class="pof">${src!==n?src+', ':''}${sub}</small></div>`:''}${k==='fom'&&fmOpen?FMP():''}</li>`).join('')}</ul></section>`).join('')}</div>
+<section class="card ffc" aria-labelledby="ffH">
+  <h2 id="ffH">Find Familiar</h2>
+  <div class="ffh"><div><b>Melferes Brightflame</b><span>Tressym, Tiny Fey</span></div><span class="ffu ${s.uses.fam?'':'used'}"><span aria-hidden="true">1 hr | free 1/day</span><button class="ub" data-a="use" data-k="fam" aria-pressed="${!s.uses.fam}" aria-label="Find Familiar free cast, 1 per day: ${s.uses.fam?'ready, tap to mark used':'used, tap to restore'}"><i></i></button></span><button class="ai" data-a="aci" data-k="famF" aria-expanded="${acInfo==='famF'}" aria-label="What Find Familiar does">i</button>${acInfo==='famF'?`<div class="rsp pop" style="left:auto;right:0" role="note"><div class="poh"><b>Find Familiar</b><span>1 / long rest free</span></div><p><b class="ac">1 hour ritual:</b> 10 ft, 10 gp of incense and herbs consumed. You gain the service of a familiar, a spirit in animal form, here Melferes.</p><p>It acts on its own initiative and can’t attack. As a Bonus Action you can see and hear through its senses, and it can deliver your touch spells.</p><p class="ph">Always prepared. Once per long rest you can cast it without a spell slot.</p><small class="pof">Magic Initiate, origin feat</small></div>`:''}</div>
+  <div class="ffs">
+    <div class="ffp"><button data-a="fam" data-v="-1" aria-label="Familiar takes 1 damage">−</button><div><b class="num">${s.fam}<small>/5</small></b><span>HP</span></div><button data-a="fam" data-v="1" aria-label="Familiar heals 1">+</button></div>
+    <div><b class="num">12</b><span>AC</span></div>
+    <div><b class="num">40</b><span>Fly ft</span></div>
+    <div><b class="num">15</b><span>Passive</span></div>
+  </div>
+  <button class="ffx" data-a="ffX" aria-expanded="${ffOpen}" aria-label="${ffOpen?'Hide':'Show'} Melferes' abilities, senses and stats"><span>Abilities, senses &amp; stats</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  ${ffOpen?`<div class="ffb"><div class="st">${[['STR',3],['DEX',15],['CON',10],['INT',11],['WIS',12],['CHA',12]].map(([a,v])=>`<div><b>${a}</b>${v}</div>`).join('')}</div><p><strong>Speed:</strong> 40 ft, climb 30 ft, fly 40 ft.</p><p><strong>Senses:</strong> Darkvision 60 ft, Passive Perception 15. Perception +5, Stealth +4.</p><p><strong>Detect Invisibility:</strong> within 60 ft, magical invisibility doesn’t hide anything from it.</p><p><strong>Keen Smell:</strong> Advantage on Wisdom (Perception) checks that rely on smell.</p><p><strong>Poison Sense:</strong> can tell if a substance is poisonous by taste, touch or smell.</p><p><strong>Claws:</strong> +0 to hit, reach 5 ft. Hit: 1 slashing.</p><p style="margin:0"><strong>Immune:</strong> Poison, Poisoned. Understands Common but can’t speak.</p></div>`:''}
+</section>
+`;
+
+V.lore=()=>`
+<section class="card" aria-labelledby="bgH">
+  <h2 id="bgH">Student of Luminara Lorekeep</h2>
+  <p style="margin:0">Son of the enchanters Eskurok and Septemes Saul, and brother to young Lariah. A gifted but lazy student of Luminara Lorekeep in Suncourt, until the university and everyone in it was torn into the Dream Realm and left disembodied. Centuries later he and his friend Melferes were restored to a fragile existence by Zylmoira, his ambitious ex turned hag, to serve her will on the Material Plane.</p>
+</section>
+`;
+
+const ITEMS={
+stfdef:['Staff of Defense','Staff, weapon, rare','bard, sorcerer, warlock or wizard','Simple melee weapon, 3 lb.','1d6 bludgeoning, versatile 1d8',['~A slender, hollow glass staff, as strong as oak.','<b class="ac">Defense:</b> while you hold it, +1 to Armor Class.','<b class="ac">Spells:</b> 6 charges. While holding it, spend 1 charge to cast Mage Armor or 2 charges to cast Shield.','<b class="ac">Recharge:</b> regains 1d4 + 2 charges daily at dawn. If you spend the last charge, roll a d20: on a 1 the staff shatters.'],'PaBTSO p220'],
+scarab:['Scarab of Protection','Wondrous item, legendary','yes','1 lb.','',['<b class="ac">Defense:</b> +1 to Armor Class while it is on your person.','<b class="ac">Preservation:</b> 12 charges. When you fail a save against a Necromancy spell or a harmful effect from an Undead, take a Reaction and spend 1 charge to succeed instead. It crumbles to powder when the last charge is used.','<b class="ac">Spell Resistance:</b> Advantage on saving throws against spells.'],'DMG 2024 p302'],
+fate:['Staff of Fate','Quarterstaff, very rare','yes','Simple melee weapon, 4 lb.','1d6 bludgeoning, versatile 1d8',['~A transparent crystal staff.','<b class="ac">Weapon:</b> +3 to attack and damage rolls made with this magic quarterstaff.','<b class="ac">Altered Outcome:</b> 6 charges. As a Bonus Action, spend 1 charge to give yourself or a creature you can see a d4. Before the start of your next turn they can add it to one ability check, attack roll, damage roll or saving throw; unused, it is lost.','<b class="ac">Last charge:</b> roll a d20. On 9 or lower it becomes a plain quarterstaff that breaks the first time it hits; on 10 or higher it regains 1d6 charges.'],'CM p183'],
+storing:['Ring of Spell Storing','Ring, rare','yes','','',['<b class="ac">Capacity:</b> holds up to 5 levels of spells at a time. When found it held 1d6 − 1 levels chosen by the DM.','<b class="ac">Storing:</b> any creature can cast a level 1 to 5 spell into it by touching the ring while casting. The spell only gets stored, and the slot level used decides how much space it takes. If it doesn’t fit, the spell is wasted.','<b class="ac">Casting:</b> while wearing it you can cast any stored spell. It uses the original caster’s slot level, spell save DC, attack bonus and spellcasting ability, and casting it frees the space.'],'DMG 2024 p295'],
+hidden:['Ring of Hidden Desire','Ring, uncommon','yes','','',['~A rose gold band with an obsidian stone carved like a heart.','<b class="ac">Action:</b> pick a creature you can see. It makes a DC 13 Wisdom save. On a fail you learn its darkest desire; on a success you learn nothing and it is immune to the ring for 24 hours. Creatures with Intelligence 3 or lower are unaffected.','<b class="ac">Uses:</b> 3 per day, recharging at midnight.'],'GH:PP'],
+puzzler:['Ring of Puzzler’s Wit','Ring, uncommon','','','',['~A gold ring set with a fluorite stone that sharpens the mind.','<b class="ac">Charges:</b> 3. When you make an Intelligence check, spend 1 charge to give yourself Advantage on it.','<b class="ac">Recharge:</b> regains 1d4 − 1 charges daily at dawn.'],'BMT p37'],
+quill:['Emerald Quill','Wondrous item, uncommon','','','',['~Tipped with an emerald nib; it writes without ink.','<b class="ac">Illusory Script:</b> while holding it, cast it at will with no material components.'],'FTD p23']};
+const CHM={stfdef:6,scarab:12,fate:6,storing:5,hidden:3,puzzler:3};
+const CHQ={stfdef:['Charges',[['Mage Armor',1],['Shield',2]],'+1d4+2 at dawn'],scarab:['Charges',[['Save a failed save',1]],'No recharge'],fate:['Charges',[['Give a d4',1]],'Last charge: d20'],storing:['Stored levels',[],'Holds up to 5 levels'],hidden:['Uses today',[['Learn desire',1]],'3/day, back at midnight'],puzzler:['Charges',[['Adv. on INT check',1]],'+1d4−1 at dawn']};
+const CHX=()=>({
+stfdef:{l:'g',b:[['Mage Armor',1,`Action · AC ${13+mod('dex')}, 8 hr`],['Shield',2,'Reaction · +5 AC']]},
+scarab:{l:'w',b:[['Turn a failed save into a success',1,'Reaction · vs Necromancy spells or Undead']]},
+fate:{l:'i',b:[['Give a d4',1,'Bonus Action']]},
+storing:{l:'s'},
+hidden:{l:'i',b:[['Learn desire',1,'Action · DC 13 WIS']]},
+puzzler:{l:'i',b:[['Advantage',1,'On an INT check']]}});
+const TRK=x=>{const k=x.k,q=CHQ[k];if(!q)return '';const at=ITEMS[k][2];if(at&&!x.a)return '';const m=CHM[k],v=Math.min(m,s.ch[k]??m),X=CHX()[k];const bub=`<div class="mcr" data-hold="chFull:${k}" role="group" aria-label="${q[0]} ${v} of ${m}. Hold to refill."><div class="spx">${Array.from({length:m},(_,i)=>i<v?`<button class="on" data-a="chUse" data-k="${k}" data-v="1" aria-label="Use 1"><i></i></button>`:`<button data-a="chSet" data-k="${k}" data-v="${i+1}" aria-label="Set to ${i+1}"><i></i></button>`).join('')}</div></div>`;const bt=(X.b||[]).map(([l,c,d])=>`<button class="mqb" data-a="chUse" data-k="${k}" data-v="${c}" ${v<c?'disabled':''} aria-label="${l}, ${d}, costs ${c}" title="${d}"><span><b>${l}</b></span><em>−${c}</em></button>`).join('');return X.l==='i'?`<div class="mbd">${bub}${bt}</div>`:X.l==='g'?`${bub}<div class="mab g2">${bt}</div>`:X.l==='w'?`${bub}<div class="mab">${bt}</div>`:bub};
+const CHL=n=>{const k=Object.keys(ITEMS).find(x=>ITEMS[x][0]===n),q=CHQ[k];if(!q)return '';const m=CHM[k],v=Math.min(m,s.ch[k]??m);return `<div class="pwp pch"><span>${q[0]} <b class="num">${v}/${m}</b></span><span>${q[2]}</span></div>`};
+const IPOP=k=>{const[n,ty,at,wt,dm,ps,src]=ITEMS[k];return `<div class="rsp pop" style="left:auto;right:0" role="note"><div class="poh"><b>${n}</b><span>${at?'Attunement':'No attunement'}</span></div><span class="pty">${ty}${at&&at!=='yes'?' (attune: '+at+')':''}</span>${wt||dm?`<div class="pwp"><span>${wt}</span><span>${dm}</span></div>`:''}${ps.map(p=>p[0]==='~'?`<p class="pfl">${p.slice(1)}</p>`:`<p>${p}</p>`).join('')}${CHL(n)}<small class="pof">${src}</small></div>`};
+const TRKS=()=>{const L=s.mi.filter(x=>CHQ[x.k]&&ITEMS[x.k]&&(!ITEMS[x.k][2]||x.a));if(!L.length)return '';return `<div class="mtk" role="group" aria-label="Item charges">${L.map(x=>`<section class="card" aria-label="${ITEMS[x.k][0]}"><div class="mth"><div class="mtt"><b>${ITEMS[x.k][0]}</b></div><b class="num mtc">${Math.min(CHM[x.k],s.ch[x.k]??CHM[x.k])}/${CHM[x.k]}</b>${x.k==='storing'?`<button class="mst" data-a="stEd" aria-expanded="${stEdit}" aria-label="${stEdit?'Done editing stored spells':'Edit what is stored'}">${stEdit?'Done':s.storTxt?esc(s.storTxt):'Set stored spells'}</button>`:''}${['stfdef','puzzler','hidden'].includes(x.k)?`<button class="mrs" data-a="chDawn" data-k="${x.k}" aria-label="Recharge ${ITEMS[x.k][0]} for a new day" title="Recharge: ${CHQ[x.k][2]}"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>`:''}<button class="ai" data-a="aci" data-k="tk:${x.k}" aria-expanded="${acInfo==='tk:'+x.k}" aria-label="What ${ITEMS[x.k][0]} does">i</button>${acInfo==='tk:'+x.k?IPOP(x.k):''}</div>${x.k==='storing'&&stEdit?`<label class="sr" for="stTxt">Spells stored in the ring</label><input id="stTxt" class="msi" data-f="storTxt" value="${esc(s.storTxt)}" placeholder="e.g. Shield (1), Counterspell (3)" autocomplete="off">`:''}${TRK(x)}</section>`).join('')}</div>`};
+V.gear=()=>`
+${TRKS()}
+<section class="card mil" aria-labelledby="itH">
+  <h2 id="itH" style="display:flex;justify-content:space-between">Magic items <small style="font-size:12px">${s.mi.filter(x=>x.a).length} / 3 attuned</small></h2>
+  ${s.mi.map((x,i)=>[x,i]).sort((p,q)=>(q[0].a?1:0)-(p[0].a?1:0)).map(([x,i])=>{const it=ITEMS[x.k];if(!it)return '';const[n,ty,at]=it;const k='it:'+x.k;return `<div class="mi"><div><b>${n}</b><span>${ty}${at?'':', no attunement'}</span></div>${at?`<button class="att" data-a="miAtt" data-v="${i}" aria-pressed="${!!x.a}" aria-label="${n}: ${x.a?'attuned':'not attuned'}" title="${x.a?'Attuned':'Not attuned'}">A</button>`:'<span class="na"></span>'}<button class="ai" data-a="aci" data-k="${k}" aria-expanded="${acInfo===k}" aria-label="What ${n} does">i</button>${acInfo===k?IPOP(x.k):''}</div>`}).join('')}
+</section>
+<section class="card" aria-labelledby="ivH">
+  <h2 id="ivH">Inventory</h2>
+  <label class="sr" for="inv">Inventory</label>
+  <textarea id="inv" class="ta" data-f="inv" rows="10" placeholder="One item per line">${esc(s.inv)}</textarea>
+</section>
+<section class="card" aria-labelledby="bkH">
+  <h2 id="bkH">Backup</h2>
+  <p class="mute" style="margin:0 0 10px;font-size:14px">Your sheet saves in this browser as you go. Copy a backup now and then, or paste one here to bring your data over.</p>
+  <div class="row"><button class="btn big" data-a="copy">Copy backup</button><button class="btn big" data-a="restoreJ">Restore pasted</button></div>
+  <label class="sr" for="bk">Backup text</label>
+  <textarea id="bk" class="ta" rows="3" style="margin-top:8px;font-size:14px" placeholder="Paste a backup here"></textarea>
+</section>
+`;
+
+/* ---------- banner ---------- */
+const CPOP=()=>cdOpen?`<div class="rsp pop" style="left:10px;right:10px;width:auto;top:calc(100% + 4px)" role="group" aria-label="Conditions"><div class="poh"><b>Conditions</b><span>Tap to toggle</span></div><div class="cdg">${Object.keys(COND).map(k=>`<button data-a="cdT" data-k="${k}" aria-pressed="${!!s.cond?.[k]}">${k}</button>`).join('')}</div><div class="exr"><b>Exhaustion</b><div><button data-a="exh" data-v="-1" ${(s.exh||0)<1?'disabled':''} aria-label="Exhaustion down">−</button><b class="num">${s.exh||0}/6</b><button data-a="exh" data-v="1" ${(s.exh||0)>=6?'disabled':''} aria-label="Exhaustion up">+</button></div></div><p class="ph">Active conditions show as letters in the banner; tap one to see what it does. Psychic Defenses gives you Advantage on saves against Charmed and Frightened.</p><small class="pof">Rules glossary, 2024</small></div>`:'';
+const CDL=()=>{const L=Object.keys(COND).filter(k=>s.cond?.[k]),e=s.exh||0;if(!L.length&&!e)return '';const it=[...L.map(k=>[k,k[0],k]),...(e?[['exh','E','Exhaustion '+e]]:[])];const cur=it.find(x=>x[0]===cdInfo);const nt=k=>(k==='Charmed'||k==='Frightened'?'<p><b class="ac">Psychic Defenses:</b> Advantage on saves to end it.</p>':'')+(['Incapacitated','Paralyzed','Stunned','Unconscious','Petrified'].includes(k)?'<p class="ph">No spells or Bonus Actions while this lasts.</p>':'');return `<span class="hcl" role="group" aria-label="Active conditions">${it.map(([k,l,n])=>`<button class="cdc" data-a="cdI" data-k="${k}" aria-expanded="${cdInfo===k}" aria-label="${n}: what it does" title="${n}">${l}${k==='exh'?`<em class="num">${e}</em>`:''}</button>`).join('')}</span>${cur?(cur[0]==='exh'?`<div class="rsp pop" role="note"><div class="poh"><b>Exhaustion ${e}</b><button class="cdx" data-a="exh" data-v="-1">−1 level</button></div><p>${e>=6?'You die.':`−${2*e} to every d20 test (attacks, checks, saves). Speed −${5*e} ft.`}</p><p class="ph">A long rest removes 1 level.</p><small class="pof">Rules glossary, 2024</small></div>`:`<div class="rsp pop" role="note"><div class="poh"><b>${cur[0]}</b><button class="cdx" data-a="cdT" data-k="${cur[0]}">Remove</button></div><p>${COND[cur[0]]}</p>${nt(cur[0])}<small class="pof">Rules glossary, 2024</small></div>`):''}`};
+const BAN=()=>{const o=tab==='powers'?pBan:s.ui.ban,hpP=Math.max(0,Math.min(100,s.hp/s.hpMax*100));
+  const undoB=`<button class="insp" data-a="insp" aria-pressed="${!!s.insp}" aria-label="Inspiration" data-tip="${s.insp?'Inspiration: you have it. Tap to spend.':'Inspiration: none. Tap when the DM grants it.'}"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg></button>`;
+  const tg=`<button class="ibtn chev" id="banT" data-a="ban" aria-expanded="${!!o}" aria-label="${o?'Collapse':'Expand'} character banner"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`;
+  if(!o)return `<div class="bc"><div class="bn">${s.name?esc(s.name):'<span style="color:var(--dim)">Character name</span>'}</div><span class="bp num" aria-label="${s.hp} of ${s.hpMax} hit points"><b>${s.hp}</b>/${s.hpMax}${s.temp?` <em>+${s.temp}</em>`:''}</span><span class="bp num">AC <b>${s.ac}</b></span>${undoB}${tg}</div>${CPOP()}`;
+  return `<div class="bo"><div class="who"><label class="sr" for="name">Character name</label><input id="name" data-f="name" value="${esc(s.name)}" placeholder="Character name" autocomplete="off" autocapitalize="words"><p>Psionic Sorcerer ${s.level} · Disembodied</p></div><button class="rst" data-a="short" aria-label="Short rest" data-tip="Short rest: spend hit dice, Sorcerous Restoration"><svg viewBox="0 0 24 24"><path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.8 1 .8 2-.1 3M12.5 3.5c-.8 1 .8 2-.1 3"/></svg></button><button class="rst" data-a="long" aria-label="Long rest" data-tip="Long rest: HP, hit dice, SP and daily uses back"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>${undoB}${tg}</div>${CPOP()}
+  <div class="hpr">
+    <span class="hcg ${CDN()?'on':''}"><button class="cdc hcb ${CDN()?'on':''}" data-a="cdOpen" data-hold="cdClear" aria-expanded="${cdOpen}" aria-label="Conditions: ${CDN()?CDN()+' active':'none'}. Tap to change." title="Conditions">C</button>${CDL()}</span>
+    <button class="hpb d" data-a="hpm" data-hold="dmg" aria-label="Damage: tap for 1, hold to enter an amount">−</button>
+    <div class="hpc" aria-label="${s.hp} of ${s.hpMax} hit points${s.temp?', '+s.temp+' temporary':''}"><div class="tp"><b class="num">${s.hp}<small> / ${s.hpMax}</small></b>${s.temp?`<em class="num">+${s.temp} temp</em>`:''}</div><i class="mb"><i style="width:${hpP}%"></i></i></div>
+    <button class="hpb h" data-a="hpp" data-hold="heal" aria-label="Heal: tap for 1, hold to enter an amount">+</button>
+  </div>
+  ${s.hp<=0?`<div class="bds" role="group" aria-label="Death saves"><span>Death saves</span><div class="ds">${[1,2,3].map(i=>`<button class="s" data-a="ds" data-k="s" data-v="${i}" aria-pressed="${s.ds.s>=i}" aria-label="Success ${i}">✓</button>`).join('')}</div><div class="ds">${[1,2,3].map(i=>`<button class="f" data-a="ds" data-k="f" data-v="${i}" aria-pressed="${s.ds.f>=i}" aria-label="Failure ${i}">✕</button>`).join('')}</div></div>`:''}
+
+  <div class="bg">
+    <div class="bt"><b class="num">${s.ac}</b><span>AC</span></div>
+    <div class="bt"><b class="num">${f(s.init)}</b><span>Init.</span></div>
+    <div class="bt"><b class="num">${f(s.prof)}</b><span>Prof.</span></div>
+    <button class="bt" data-a="hd" data-hold="hdFull" aria-label="Hit dice ${s.hd} of ${s.level} d6. Tap to spend one, hold to refill."><b class="num">${s.hd}<small>/${s.level}</small></b><span>Hit dice</span></button>
+    <button class="bt spd" data-a="spdT" aria-expanded="${!!s.ui.spd}" aria-label="Speed ${s.spd} feet. ${s.ui.spd?'Hide':'Show'} climb and swim.">${s.ui.spd?`<b class="sp3 num">${s.spd}<i>/</i>${s.climb}<i>/</i>${s.swim}</b><span>W/C/S</span>`:`<b class="num">${s.spd}<small> ft</small></b><span>Speed</span>`}</button>
+  </div>`};
+
+const SRB=()=>{const rN=Math.min(Math.floor(s.level/2),s.spMax-s.sp);return `<h3 style="display:flex;justify-content:space-between;align-items:baseline">Short rest <small class="mute" style="font-size:13px;font-weight:500">1 hour</small></h3>
+<div class="srr"><div><b>Hit points</b><span class="num">${s.hp} / ${s.hpMax}</span></div></div>
+<div class="srr"><div><b>Spend hit dice</b><span>d6 ${f(mod('con'))} each, ${s.hd} of ${s.level} left</span></div><button class="btn" data-a="srHd" ${s.hd<1||s.hp>=s.hpMax?'disabled':''}>Roll 1</button></div>
+${srLog.length?`<p class="srl num">Rolled: ${srLog.map(x=>esc(x)).join(', ')}</p>`:''}
+<label class="srr srt"><div><b>Sorcerous Restoration</b><span>${s.uses.rest?(rN>0?`Regain ${rN} SP (now ${s.sp}/${s.spMax}). Once per long rest.`:'Sorcery points are already full.'):'Already used. It comes back on a long rest.'}</span></div><input type="checkbox" data-a="srRT" ${srRest&&s.uses.rest&&rN>0?'checked':''} ${!s.uses.rest||rN<1?'disabled':''} aria-label="Use Sorcerous Restoration"></label>
+<p class="mute" style="font-size:12.5px;margin:8px 0 0">Nothing else on this sheet recharges on a short rest. Rolled hit dice heal you right away.</p>
+<div class="row"><button class="btn" data-a="srNo">Close</button><button class="btn pri" data-a="srDone">Finish rest</button></div>`};
+
+/* ---------- render ---------- */
+const DESK=matchMedia('(min-width:700px) and (hover:hover)');
+const SC={top:()=>DESK.matches?$('scr').scrollTop:scrollY,to:y=>DESK.matches?$('scr').scrollTop=y:scrollTo(0,y)};
+function render(){
+  const y=SC.top(), foc=document.activeElement?.id;
+  $('view').innerHTML=V[tab]();
+  $('ban').innerHTML=BAN();
+  {const pl=!!s.ui.play,pb=$('pmBtn');document.documentElement.classList.toggle('play',pl);if(pb){pb.setAttribute('aria-pressed',pl);pb.setAttribute('aria-label',pl?'Leave play mode and edit':'Play mode: full screen, editing locked');pb.querySelector('span').textContent=pl?'Edit':'Play';pb.querySelector('svg').innerHTML=pl?'<path d="M4 20h4L19 9l-4-4L4 16z"/>':'<path d="M7 4.5v15l12-7.5z"/>'}}
+  if($('mdDlg').open)$('mdBody').innerHTML=MODS();
+  if($('srDlg').open)$('srBody').innerHTML=SRB();
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  SC.to(y);
+  if(foc&&foc!=='name'&&$(foc)&&$(foc).tagName!=='INPUT')$(foc).focus({preventScroll:true});
+}
+function route(){const h=location.hash.slice(1);const n=V[h]?h:'powers';if(n!==tab){tab=n;if(n==='powers')pBan=1;render();SC.to(0)}else render()}
+
+/* ---------- confirm dialog ---------- */
+let dlgFn=null;
+function ask(t,b,yes,fn){$('dlgT').textContent=t;$('dlgB').textContent=b;$('dlgY').textContent=yes;dlgFn=fn;try{$('dlg').showModal()}catch(e){fn()}}
+
+/* ---------- events ---------- */
+const H={
+  ds(e){const k=e.dataset.k,v=+e.dataset.v;act(()=>{s.ds[k]=s.ds[k]>=v?v-1:v})},
+  insp(){act(()=>{s.insp=s.insp?0:1})},
+  hd(){if(held){held=false;return}if(s.hd<1)return toast('No hit dice left.',false);const r=1+Math.floor(Math.random()*6),m=mod('con'),g=Math.max(0,r+m),before=s.hp;act(()=>{s.hd--;s.hp=Math.min(s.hpMax,s.hp+g);if(s.hp>0)s.ds={s:0,f:0}},`Hit die: rolled ${r} ${f(m)} = ${g}. Healed ${Math.min(g,s.hpMax-before)}.`)},
+  sp(e){if(held){held=false;return}const v=+e.dataset.v;act(()=>{s.sp=Math.max(0,Math.min(s.spMax,s.sp+v))})},
+  spTo(e){if(held){held=false;return}const v=Math.min(s.spMax,+e.dataset.v);if(v<=s.sp)return;act(()=>{s.sp=v})},
+  mm(e){const c=+e.dataset.v;act(()=>{s.sp-=c},`${e.dataset.n}: spent ${c} SP.`)},
+  mk(e){const c=+e.dataset.v;act(()=>{s.sp-=c},`Created a level ${e.dataset.l} slot for ${c} SP.`)},
+  burn(e){const l=+e.dataset.v;act(()=>{s.sp=Math.min(s.spMax,s.sp+l)},`Burned a level ${l} slot: +${l} SP.`)},
+  restore(){if(held){held=false;return}if(!s.uses.rest)return toast('Restoration used. Hold to reset it.',false);if(s.sp>=s.spMax)return toast('Sorcery points are already full.',false);const g=Math.min(Math.floor(s.level/2),s.spMax-s.sp);act(()=>{s.sp+=g;s.uses.rest=0},`Sorcerous Restoration: +${g} SP.`)},
+  inn(){act(()=>{s.innate--;s.innateOn=1;s.innRd=0},'Innate Sorcery active for 1 minute.')},
+  innT(){if(held){held=false;return}if(s.innateOn)return H.innEnd();if(s.innate>0)return H.inn();if(s.sp<2)return toast('No uses left, and Sorcery Incarnate needs 2 SP.',false);H.incarnate()},
+  innRd(e){const v=+e.dataset.v;if(v>=10)return act(()=>{s.innateOn=0;s.innRd=0},'1 minute is up: Innate Sorcery ended.');act(()=>{s.innRd=s.innRd===v?v-1:v})},
+  innInfo(){innInfo=!innInfo;tkInfo=rsInfo=false;mmInfo=-1;render()},
+  mmInfo(e){const i=+e.dataset.v;mmInfo=mmInfo===i?-1:i;rsInfo=innInfo=tkInfo=false;render()},
+  tkInfo(){tkInfo=!tkInfo;innInfo=rsInfo=false;mmInfo=-1;render()},
+  incarnate(){act(()=>{s.sp-=2;s.innateOn=1;s.innRd=0},'Sorcery Incarnate: spent 2 SP, Innate Sorcery active.')},
+  innEnd(){act(()=>{s.innateOn=0},'Innate Sorcery ended.')},
+  use(e){const k=e.dataset.k;act(()=>{s.uses[k]=s.uses[k]?0:1})},
+  long(){if(s.hp<1)return toast('You need at least 1 HP to start a long rest.',false);ask('Take a long rest?','8 hours. You regain all HP and all hit dice, all sorcery points, both Innate Sorcery uses, Sorcerous Restoration and every 1/day ability. Temp HP and any slots made with Font of Magic go away. Items recharge for the new day.','Rest',()=>{const d1=1+Math.floor(Math.random()*4)+2,d2=Math.floor(Math.random()*4);act(()=>{Object.assign(s,{hp:s.hpMax,temp:0,sp:s.spMax,innate:s.innateMax,innateOn:0,innRd:0,hd:s.level,ds:{s:0,f:0}});for(const k in s.uses)s.uses[k]=1;s.ch.stfdef=Math.min(6,s.ch.stfdef+d1);s.ch.puzzler=Math.min(3,s.ch.puzzler+d2);s.ch.hidden=3;s.exh=Math.max(0,(s.exh||0)-1)},`Long rest done. Staff of Defense +${d1}, Puzzler’s Wit +${d2}, Hidden Desire back to 3.`)})},
+  short(){if(s.hp<1)return toast('You need at least 1 HP to start a short rest.',false);srLog=[];srRest=true;$('srBody').innerHTML=SRB();try{$('srDlg').showModal()}catch(e){}},
+  srHd(){if(s.hd<1)return;const r=1+Math.floor(Math.random()*6),m=mod('con'),g=Math.max(0,r+m),b=s.hp;act(()=>{s.hd--;s.hp=Math.min(s.hpMax,s.hp+g)});srLog.push(`${r} ${f(m)} = ${g}`+(s.hp-b<g?` (healed ${s.hp-b})`:''));$('srBody').innerHTML=SRB()},
+  srRT(){srRest=!srRest;$('srBody').innerHTML=SRB()},
+  srNo(){$('srDlg').close()},
+  srDone(){const g=srRest&&s.uses.rest?Math.min(Math.floor(s.level/2),s.spMax-s.sp):0,n=srLog.length;$('srDlg').close();if(g>0)act(()=>{s.sp+=g;s.uses.rest=0},`Short rest done.${n?` Spent ${n} hit ${n>1?'dice':'die'}.`:''} Restoration: +${g} SP.`);else toast(`Short rest done.${n?` Spent ${n} hit ${n>1?'dice':'die'}.`:''}`,!!n)},
+  hpTmp(){const a=parseInt($('hpAmt').value,10);$('hpDlg').close();if(a>0)act(()=>{s.temp=Math.max(s.temp,a)},`Temp HP set to ${a}.`)},
+  save(e){const k=e.dataset.k;act(()=>{s.saveP[k]=s.saveP[k]?0:1})},
+  sk(e){const k=e.dataset.k;act(()=>{s.sk[k]=((s.sk[k]||0)+1)%3})},
+  chSet(e){if(held){held=false;return}const k=e.dataset.k,v=+e.dataset.v;act(()=>{s.ch[k]=v})},
+  chUse(e){if(held){held=false;return}const k=e.dataset.k,c=+e.dataset.v;if((s.ch[k]??0)<c)return;let msg=`${ITEMS[k][0]}: used ${c}.`;act(()=>{s.ch[k]-=c;if(s.ch[k]===0){const r=1+Math.floor(Math.random()*20);if(k==='stfdef')msg=r===1?'Last charge: rolled 1 on the d20. The Staff of Defense shatters!':`Last charge: rolled ${r} on the d20. The staff holds.`;else if(k==='fate'){if(r<=9)msg=`Last charge: rolled ${r}. The Staff of Fate turns into a plain quarterstaff that breaks on its next hit.`;else{const g=1+Math.floor(Math.random()*6);s.ch.fate=g;msg=`Last charge: rolled ${r}. The Staff of Fate regains ${g} charges.`}}else if(k==='scarab')msg='Last charge used: the Scarab crumbles to powder.'}});toast(msg)},
+  miAtt(e){const i=+e.dataset.v,on=!s.mi[i].a;if(on&&s.mi.filter(x=>x.a).length>=3)return toast('You can attune to 3 items at most. Unattune one first.',false);act(()=>{s.mi[i].a=on?1:0})},
+  fam(e){const v=+e.dataset.v;act(()=>{s.fam=Math.max(0,Math.min(5,s.fam+v))})},
+  mdAdd(){act(()=>{s.mods.push({t:'save:all',k:'bonus',v:1,src:'',note:''})})},
+  mdDel(e){const i=+e.dataset.v;act(()=>{s.mods.splice(i,1)},'Modifier removed.')},
+  undo(){if(!hist.length)return;s=JSON.parse(hist.pop());save();render();toast('Undone.',false)},
+  async copy(){const t=JSON.stringify(s);try{await navigator.clipboard.writeText(t);toast('Backup copied.',false)}catch(e){$('bk').value=t;$('bk').select();toast('Select and copy the text below.',false)}},
+  restoreJ(){try{const o=JSON.parse($('bk').value);act(()=>{s=merge(DEF,o)},'Backup restored.')}catch(e){toast('That backup text could not be read.',false)}},
+  dfEd(){dfEdit=!dfEdit;render()},
+  chDawn(e){const k=e.dataset.k,m=CHM[k],b=Math.min(m,s.ch[k]??m);let g,msg;if(k==='stfdef'){const r=1+Math.floor(Math.random()*4);g=r+2;msg=`rolled ${r} + 2`}else if(k==='puzzler'){const r=1+Math.floor(Math.random()*4);g=r-1;msg=`rolled ${r} − 1`}else if(k==='hidden'){g=m;msg='new day'}else return;const v=Math.min(m,b+g);act(()=>{s.ch[k]=v},`${ITEMS[k][0]} recharged (${msg}): now ${v}/${m}.`)},
+  cdOpen(){if(held){held=false;return}cdOpen=!cdOpen;acInfo='';rsInfo=innInfo=tkInfo=fmOpen=false;mmInfo=-1;render()},
+  cdI(e){const k=e.dataset.k;cdInfo=cdInfo===k?'':k;acInfo='';rsInfo=innInfo=tkInfo=fmOpen=cdOpen=false;mmInfo=-1;render()},
+  cdT(e){const k=e.dataset.k;if(cdInfo===k)cdInfo='';act(()=>{s.cond=s.cond||{};if(s.cond[k])delete s.cond[k];else s.cond[k]=1})},
+  exh(e){const v=+e.dataset.v;act(()=>{s.exh=Math.max(0,Math.min(6,(s.exh||0)+v))})},
+  playT(){const on=!s.ui.play;s.ui.play=on?1:0;save();let ok=false;const d=document,el=d.documentElement;try{if(on){const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r){ok=true;const p=r.call(el);if(p&&p.catch)p.catch(()=>{})}}else if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}catch(e){ok=false}wake(on);render();toast(on?(ok?'Play mode: full screen, screen kept awake, editing locked. Tap Edit to leave.':'Play mode: editing locked and screen kept awake.'):'Edit mode: everything is editable again.',false)},
+  stEd(){stEdit=!stEdit;render();if(stEdit)setTimeout(()=>$('stTxt')?.focus(),30)},
+  ffX(){ffOpen=!ffOpen;render()},
+  rsInfo(){rsInfo=!rsInfo;innInfo=tkInfo=false;mmInfo=-1;fmOpen=false;render()},
+  aci(e){const k=e.dataset.k;acInfo=acInfo===k?'':k;rsInfo=innInfo=tkInfo=fmOpen=false;mmInfo=-1;render()},
+  fm(){fmOpen=!fmOpen;acInfo='';rsInfo=innInfo=tkInfo=false;mmInfo=-1;render()},
+  ban(){if(tab==='powers'){pBan=pBan?0:1;render();return}s.ui.ban=s.ui.ban?0:1;save();render()},
+  hpm(){if(held){held=false;return}hpApply('dmg',1)},
+  hpp(){if(held){held=false;return}hpApply('heal',1)},
+  hpGo(){const a=parseInt($('hpAmt').value,10);$('hpDlg').close();if(a>0)hpApply(hpMode,a,true)},
+  hpNo(){$('hpDlg').close()},
+  spdT(){s.ui.spd=s.ui.spd?0:1;save();render()},
+  mdOpen(){$('mdBody').innerHTML=MODS();try{$('mdDlg').showModal()}catch(e){}},
+  mdClose(){$('mdDlg').close();render()},
+  dlgYes(){$('dlg').close();const f=dlgFn;dlgFn=null;f&&f()},
+  dlgNo(){$('dlg').close();dlgFn=null}
+};
+let holdT=null,held=false,hpMode='dmg';
+function hpApply(k,a,msg){if(k==='dmg')act(()=>{let r=a;const t=Math.min(s.temp,r);s.temp-=t;r-=t;s.hp=Math.max(0,s.hp-r)},msg?`Took ${a} damage.`:'');else act(()=>{s.hp=Math.min(s.hpMax,s.hp+a);if(s.hp>0)s.ds={s:0,f:0}},msg?`Healed ${a}.`:'')}
+function openHp(k){hpMode=k;$('hpDT').textContent=k==='dmg'?'Take damage':'Heal';$('hpGoB').textContent=k==='dmg'?'Damage':'Heal';$('hpAmt').value='';try{$('hpDlg').showModal()}catch(e){}setTimeout(()=>$('hpAmt').focus(),40);setTimeout(()=>held=false,800)}
+const vib=()=>{if(navigator.vibrate)navigator.vibrate(15)};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hold]');held=false;clearTimeout(holdT);if(!b)return;holdT=setTimeout(()=>{held=true;const h=b.dataset.hold;if(h.startsWith('chFull:')){const k=h.slice(7);act(()=>{s.ch[k]=CHM[k]},`${ITEMS[k][0]}: refilled to ${CHM[k]}.`);vib()}else if(h==='restReset'){act(()=>{s.uses.rest=1},'Sorcerous Restoration reset.');vib()}else if(h==='innReset'){act(()=>{s.innate=s.innateMax;s.innateOn=0;s.innRd=0},`Innate Sorcery reset to ${s.innateMax} uses.`);vib()}else if(h==='spFull'){act(()=>{s.sp=s.spMax},`Sorcery points refilled to ${s.spMax}.`);vib()}else if(h==='cdClear'){if(!CDN())return;cdInfo='';cdOpen=false;act(()=>{s.cond={};s.exh=0},'All conditions cleared.');vib()}else if(h==='hdFull'){act(()=>{s.hd=s.level},`Hit dice reset to ${s.level}.`);vib()}else openHp(h)},450)});
+for(const x of['pointerup','pointercancel'])document.addEventListener(x,()=>clearTimeout(holdT));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold]'))e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.target.id==='stTxt'&&e.key==='Enter'){e.preventDefault();stEdit=false;render()}});
+$('hpAmt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();H.hpGo()}});
+document.addEventListener('click',e=>{if((rsInfo||innInfo||tkInfo||fmOpen||cdOpen||cdInfo||acInfo||mmInfo>=0)&&!e.target.closest('[data-a=cdI],[data-a=rsInfo],[data-a=innInfo],[data-a=tkInfo],[data-a=mmInfo],[data-a=fm],[data-a=aci],[data-a=cdOpen],[data-a=cdT],[data-a=exh]')){rsInfo=innInfo=tkInfo=fmOpen=cdOpen=false;acInfo='';cdInfo='';mmInfo=-1;render()}});
+let wl=null;async function wake(on){try{if(on&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen')}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&s?.ui?.play)wake(true)});
+const EDITONLY=['sk','miAtt','dfEd','mdOpen','mdAdd','mdDel','save'];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(s?.ui?.play&&EDITONLY.includes(b.dataset.a))return toast('Locked in play mode. Tap Edit to change it.',false);H[b.dataset.a]?.(b)});
+
+function setPath(p,v){const k=p.split('.');let o=s;while(k.length>1)o=o[k.shift()];const isNum=typeof o[k[0]]==='number';o[k[0]]=isNum?(v===''?0:Number(v)):v}
+let typing=false;
+document.addEventListener('focusin',e=>{if(e.target.dataset?.f){if(!typing){snap();typing=true}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='name'){s.name=t.value;save();return}if(t.dataset.f){setPath(t.dataset.f,t.value);save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.f&&(t.type==='number'||t.tagName==='SELECT'||t.dataset.f.startsWith('mods.'))){render()}});
+document.addEventListener('focusout',e=>{if(e.target.dataset?.f)typing=false});
+addEventListener('hashchange',route);
+$('mdDlg').addEventListener('click',e=>{if(e.target===$('mdDlg')){$('mdDlg').close();render()}});
+$('mdDlg').addEventListener('close',()=>render());
+
+let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+s=merge(DEF,o||{});
+if(!String(s.name||'').trim())s.name='Ezekiel Saul';
+tab=V[location.hash.slice(1)]?location.hash.slice(1):'powers';
+render();
+}
+</script>
+</body>
+</html>
